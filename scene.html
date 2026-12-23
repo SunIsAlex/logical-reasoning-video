@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>Scene</title>
+<style>
+  :root { --ink: 24,25,27; --inv: 248,244,240; --accent: 208,68,38; --pill: 255,253,250; }
+  * { box-sizing: border-box; }
+  html, body { width: 1920px; height: 1080px; margin: 0; overflow: hidden; background: #F8F4F0; }
+  body {
+    position: relative;
+    font-family: "Noto Sans CJK SC", "Noto Sans SC", "DejaVu Sans", sans-serif;
+    color: rgb(var(--ink));
+    -webkit-font-smoothing: antialiased;
+  }
+  #bg-canvas { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; display: block; }
+
+  #header {
+    position: absolute; left: 72px; right: 72px; top: 24px; height: 68px;
+    display: flex; align-items: center; justify-content: space-between; gap: 48px;
+    border-bottom: 1px solid rgba(var(--ink), .16);
+  }
+  .head-left { display: flex; align-items: center; gap: 24px; min-width: 0; flex: 1 1 auto; }
+  #act-pill {
+    flex: none; height: 38px; padding: 0 18px; border-radius: 19px;
+    display: flex; align-items: center;
+    background: rgb(var(--ink)); color: rgb(var(--inv));
+    font-size: 18px; font-weight: 600; white-space: nowrap;
+  }
+  #beat-title {
+    min-width: 0; font-size: 30px; line-height: 44px; font-weight: 800;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .head-right { display: flex; align-items: center; gap: 28px; flex: none; }
+  #beat-index {
+    font-size: 22px; font-weight: 700; white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+  #beat-index span { font-weight: 500; color: rgba(var(--ink), .58); }
+  #timeline { width: 440px; display: flex; gap: 6px; }
+  .seg { min-width: 30px; flex-basis: 0; }
+  .seg-label {
+    font-size: 14px; line-height: 18px; margin-bottom: 5px; font-weight: 600;
+    font-variant-numeric: tabular-nums; color: rgb(var(--ink));
+  }
+  .seg-track { position: relative; height: 6px; border-radius: 3px; background: rgba(var(--ink), .16); }
+  .seg-fill { position: absolute; left: 0; top: 0; height: 6px; width: 0; border-radius: 3px; background: rgb(var(--ink)); }
+  .seg-head {
+    position: absolute; top: -4px; width: 4px; height: 14px; margin-left: -2px;
+    border-radius: 2px; background: rgb(var(--accent)); visibility: hidden;
+  }
+
+  #stage-wrap { position: absolute; left: 72px; top: 106px; width: 1776px; height: 806px; overflow: hidden; }
+  #stage { width: 1776px; height: 806px; display: block; }
+
+  #subtitle-bar {
+    position: absolute; left: 96px; right: 96px; top: 930px; height: 122px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  #sub-pill {
+    max-width: 1728px; max-height: 122px; padding: 11px 44px 13px; border-radius: 26px;
+    text-align: center; overflow: hidden;
+    background: rgba(var(--pill), .84);
+    border: 1px solid rgba(var(--ink), .14);
+    -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  }
+  #sub-zh { font-size: 31px; line-height: 44px; font-weight: 600; white-space: nowrap; }
+  #sub-en { font-size: 18px; line-height: 25px; font-style: italic; color: rgba(var(--ink), .68); }
+</style>
+</head>
+<body>
+<canvas id="bg-canvas" width="1920" height="1080"></canvas>
+
+<div id="header">
+  <div class="head-left">
+    <div id="act-pill"></div>
+    <div id="beat-title"></div>
+  </div>
+  <div class="head-right">
+    <div id="beat-index"></div>
+    <div id="timeline"></div>
+  </div>
+</div>
+
+<div id="stage-wrap"><canvas id="stage" width="3552" height="1612" style="width:1776px;height:806px;display:block;"></canvas></div>
+
+<div id="subtitle-bar"><div id="sub-pill"><div id="sub-zh"></div><div id="sub-en"></div></div></div>
+
+<script src="beats_data.js"></script>
+<script src="visuals_kit.js"></script>
+<script src="visuals_act2.js"></script>
+<script src="visuals_act3.js"></script>
+<script src="visuals_act4_5.js"></script>
+<script>
+(function () {
+  'use strict';
+  const DATA = window.__BEATS_DATA__;
+  const { beats, acts } = DATA;
+  const STAGE_W = 1776, STAGE_H = 806, THEME_BLEND = 0.35, TAME_DUR = 1.1, EPS = 1e-6;
+  const SUB_FONT = '"Noto Sans CJK SC","Noto Sans SC","DejaVu Sans",sans-serif';
+  window.SCENES = window.SCENES || {};
+  window.__VIDEO_META__ = { width: 1920, height: 1080, fps: 30, duration: window.__BEATS_DATA__.duration };
+
+  // ---------- helpers ----------
+  const $ = (id) => document.getElementById(id);
+  const clamp01 = (v) => Math.max(0, Math.min(1, v));
+  const lerp = (a, b, k) => a + (b - a) * k;
+  const easeCubic = (k) => { k = clamp01(k); return k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; };
+  const easeOut = (k) => 1 - Math.pow(1 - clamp01(k), 3);
+  const mix = (a, b, k) => a.map((v, i) => Math.round(lerp(v, b[i], k))).join(',');
+  const pad2 = (n) => String(n).padStart(2, '0');
+  const actNo = (a) => pad2(parseInt(String(a).replace(/\D/g, ''), 10) || 1);
+
+  const PAPER = [248, 244, 240], OBSIDIAN = [20, 21, 24];
+  const INK_PAPER = [24, 25, 27], INK_DARK = [244, 239, 230];
+
+  // ---------- background ----------
+  const bg = $('bg-canvas').getContext('2d');
+  function makePattern(size, draw) {
+    const tile = document.createElement('canvas');
+    tile.width = tile.height = size;
+    draw(tile.getContext('2d'), size);
+    return bg.createPattern(tile, 'repeat');
+  }
+  const dotPattern = makePattern(24, (c, s) => {
+    c.fillStyle = 'rgba(24,25,27,0.08)';
+    c.beginPath(); c.arc(s / 2, s / 2, 1.5, 0, Math.PI * 2); c.fill();
+  });
+  const gridPattern = makePattern(36, (c, s) => {
+    c.fillStyle = 'rgba(244,239,230,0.06)';
+    c.fillRect(0, 0, s, 1); c.fillRect(0, 1, 1, s - 1);
+  });
+  function drawBackground(d) {
+    bg.globalAlpha = 1;
+    bg.fillStyle = 'rgb(' + mix(PAPER, OBSIDIAN, d) + ')';
+    bg.fillRect(0, 0, 1920, 1080);
+    if (d < 1) { bg.globalAlpha = 1 - d; bg.fillStyle = dotPattern; bg.fillRect(0, 0, 1920, 1080); }
+    if (d > 0) { bg.globalAlpha = d; bg.fillStyle = gridPattern; bg.fillRect(0, 0, 1920, 1080); }
+    bg.globalAlpha = 1;
+  }
+
+  // ---------- theme ----------
+  function tameTime(beat) {
+    const cue = beat.cues && beat.cues.tame;
+    if (typeof cue !== 'number') return beat.start + (beat.end - beat.start) * 0.5;
+    return cue < beat.start - EPS ? beat.start + cue : cue; // accepts absolute or beat-local cues
+  }
+  function ownDarkness(beat, t) {
+    if (beat.theme === 'dark') return 1;
+    if (beat.theme === 'dark_to_paper') return 1 - easeCubic((t - tameTime(beat)) / TAME_DUR);
+    return 0;
+  }
+  function darknessAt(i, t) {
+    const beat = beats[i], own = ownDarkness(beat, t);
+    const k = (t - beat.start) / THEME_BLEND;
+    if (i === 0 || k >= 1) return own;
+    return lerp(ownDarkness(beats[i - 1], beat.start), own, easeCubic(k));
+  }
+  function applyTheme(d) {
+    // Ink flips faster than the background so text spends little time at low contrast.
+    const k = easeCubic((d - 0.25) / 0.5), root = document.documentElement.style;
+    root.setProperty('--ink', mix(INK_PAPER, INK_DARK, k));
+    root.setProperty('--inv', mix(PAPER, OBSIDIAN, k));
+    root.setProperty('--accent', mix([208, 68, 38], [255, 122, 84], k));
+    root.setProperty('--pill', mix([255, 253, 250], [36, 38, 43], d));
+    drawBackground(d);
+  }
+
+  // ---------- header ----------
+  const segs = acts.map((a) => {
+    const el = document.createElement('div');
+    el.className = 'seg';
+    el.style.flexGrow = Math.max(0.001, a.end - a.start);
+    el.innerHTML = '<div class="seg-label">' + actNo(a.act) + '</div>' +
+      '<div class="seg-track"><div class="seg-fill"></div><div class="seg-head"></div></div>';
+    $('timeline').appendChild(el);
+    return { a, label: el.children[0], fill: el.querySelector('.seg-fill'), head: el.querySelector('.seg-head') };
+  });
+  function updateHeader(i, t, localT) {
+    const beat = beats[i], title = $('beat-title');
+    $('act-pill').textContent = 'ACT ' + actNo(beat.act) + ' · ' + beat.actTitle;
+    title.textContent = beat.title;
+    const enter = i === 0 ? 1 : easeOut(localT / 0.35);
+    title.style.opacity = enter;
+    title.style.transform = 'translateY(' + ((1 - enter) * 10).toFixed(3) + 'px)';
+    $('beat-index').innerHTML = pad2(i + 1) + ' <span>/ ' + pad2(beats.length) + '</span>';
+
+    let active = 0;
+    segs.forEach((s, n) => { if (s.a.start <= t + EPS) active = n; });
+    segs.forEach((s, n) => {
+      const p = clamp01((t - s.a.start) / Math.max(EPS, s.a.end - s.a.start)) * 100;
+      s.fill.style.width = p.toFixed(4) + '%';
+      s.head.style.left = p.toFixed(4) + '%';
+      s.head.style.visibility = n === active ? 'visible' : 'hidden';
+      s.label.style.opacity = n === active ? 1 : 0.55;
+    });
+  }
+
+  // ---------- subtitles ----------
+  const measure = document.createElement('canvas').getContext('2d');
+  function updateSubtitles(beat, t) {
+    const subs = beat.subtitles || [], pill = $('sub-pill');
+    const joined = (a, b) => !!a && !!b && b.start - a.end < 0.3; // bridge tiny gaps, no flicker
+    const n = subs.findIndex((s, k) => {
+      const end = joined(s, subs[k + 1]) ? subs[k + 1].start : s.end;
+      return t + EPS >= s.start && t + EPS < end;
+    });
+    if (n < 0) { pill.style.visibility = 'hidden'; return; }
+    const sub = subs[n], zh = sub.zh || '', en = sub.en || '';
+    const fadeIn = joined(subs[n - 1], sub) ? 1 : clamp01((t - sub.start) / 0.12);
+    const fadeOut = joined(sub, subs[n + 1]) ? 1 : clamp01((sub.end - t) / 0.12);
+    measure.font = '600 31px ' + SUB_FONT;
+    const size = Math.min(31, 31 * 1630 / Math.max(1, measure.measureText(zh).width));
+    $('sub-zh').style.fontSize = size.toFixed(2) + 'px';
+    $('sub-zh').textContent = zh;
+    $('sub-en').textContent = en;
+    $('sub-en').style.display = en ? 'block' : 'none';
+    pill.style.visibility = 'visible';
+    pill.style.opacity = Math.min(fadeIn, fadeOut);
+  }
+
+  // ---------- stage ----------
+  const stage = $('stage'), ctx = stage.getContext('2d');
+  function drawStage(beat, t, localT, localP, d) {
+    // Full reset so no state can leak from one frame into the next.
+    if (typeof ctx.reset === 'function') ctx.reset(); else stage.width = 3552;
+    ctx.setTransform(2, 0, 0, 2, 0, 0);
+    ctx.clearRect(0, 0, STAGE_W, STAGE_H);
+    const scene = window.SCENES[beat.id];
+    if (typeof scene !== 'function') return;
+    try {
+      scene(ctx, STAGE_W, STAGE_H, beat, t, localT, localP, d);
+    } catch (err) {
+      console.error('Scene "' + beat.id + '" failed at t=' + t.toFixed(3), err);
+    }
+  }
+
+  // ---------- deterministic seek ----------
+  window.__seekTo = function (timeSec) {
+    const t = Math.max(0, Math.min(DATA.duration, Number(timeSec) || 0));
+    let i = 0;
+    while (i + 1 < beats.length && beats[i + 1].start <= t + EPS) i++;
+    const beat = beats[i], dur = Math.max(EPS, beat.end - beat.start);
+    const localT = clamp01((t - beat.start) / dur) * dur;
+    const localP = clamp01((t - beat.start) / dur);
+    const d = darknessAt(i, t);
+    applyTheme(d);
+    updateHeader(i, t, Math.max(0, t - beat.start));
+    updateSubtitles(beat, t);
+    drawStage(beat, t, localT, localP, d);
+  };
+
+  window.__seekTo(0);
+})();
+</script>
+</body>
+</html>

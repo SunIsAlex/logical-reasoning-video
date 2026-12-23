@@ -1,0 +1,133 @@
+// Format:  # id | act | theme | title
+//          spoken text | subtitle zh | subtitle en
+//          sfx: type@anchor phrase@gain ; ...     cue: name@anchor phrase ; ...
+
+# hook_derail | 1 | dark | 聪明人为什么翻车
+聪明人推理，为什么也会翻车？ | 聪明人推理，为什么也会翻车？ | Why do smart people derail when they reason?
+条件还没看清，就已经开跑； | 条件还没看清，就已经开跑 | They run before reading the conditions,
+第一步没验证，脑子已经冲到第十步； | 第一步没验证，脑子已冲到第十步 | leap to step ten with step one unchecked,
+最后才发现，第一步就错了。 | 最后才发现：第一步就错了 | then find step one was wrong all along.
+sfx: pencil_scratch@聪明人@.30 ; shatter@翻车@.34 ; whoosh@开跑@.30 ; whoosh@冲到@.34 ; sub_drop@第一步就错了@.50
+cue: card@聪明人 ; burst@翻车 ; run@开跑 ; leap@冲到第十步 ; wrong@第一步就错了
+
+# hook_promise | 1 | dark_to_paper | 驯服雷霆大思考
+这种失控，就叫雷霆大思考。 | 这种失控，就叫「雷霆大思考」 | Call it the Thunder-Think spiral.
+想驯服它，只要三件事： | 想驯服它，只要三件事 | Taming it takes three things:
+看清已知，步步落地，当场抓错。 | 看清已知 · 步步落地 · 当场抓错 | see the givens, land each step, catch errors live.
+sfx: sub_drop@雷霆大思考@.50 ; whoosh@想驯服它@.36 ; tick@看清已知@.45 ; tick@步步落地@.45 ; chime@当场抓错@.30
+cue: name@雷霆大思考 ; tame@想驯服它 ; gate1@看清已知 ; gate2@步步落地 ; gate3@当场抓错
+
+# read_goal_first | 2 | paper | 先读问题，还是先读题干？
+拿到一道题，先读问题，还是先读题干？ | 先读问题，还是先读题干？ | Read the question first, or the setup first?
+先读问题。用三到五秒，看清它要什么： | 先读问题：用3–5秒看清它要什么 | The question first. Take 3–5 seconds:
+是求概率，求最大值，还是找根因？ | 求概率？求最大值？还是找根因？ | a probability, a maximum, or a root cause?
+目标，就是你的聚光灯。 | 目标，就是你的聚光灯 | The goal is your spotlight.
+sfx: whoosh@拿到一道题@.32 ; pop@先读问题。@.45 ; tick@求概率@.42 ; tick@求最大值@.42 ; tick@找根因@.42 ; chime@聚光灯@.28
+cue: fork@先读问题，还是 ; pick@先读问题。 ; prob@求概率 ; max@求最大值 ; root@找根因 ; spotlight@聚光灯
+
+# three_ledgers | 2 | paper | 三栏账本
+再带着目标，回头精读题干， | 再带着目标，回头精读题干 | Then reread the setup with that goal,
+记进三栏账本：已知量、未知量、隐含边界。 | 三栏账本：已知量 · 未知量 · 隐含边界 | logging knowns, unknowns, and hidden bounds.
+否定词，和每一个前提条件，都要圈出来。 | 否定词和前提条件，都要圈出来 | Circle every negation and every premise.
+sfx: whoosh@再带着目标@.30 ; pop@已知量@.42 ; pop@未知量@.42 ; pop@隐含边界@.42 ; pencil_scratch@否定词@.36 ; pencil_scratch@前提条件@.36
+cue: reread@回头精读 ; known@已知量 ; unknown@未知量 ; bounds@隐含边界 ; negation@否定词 ; premise@前提条件
+
+# bayes_question | 2 | paper | 实战一：查出阳性，真的患病吗？
+试试这道题。某种罕见病，发病率百分之零点一； | 某罕见病，发病率 0.1% | Try this: a disease hits 0.1% of people.
+检测准确率，百分之九十九。 | 检测准确率 99% | The test is 99% accurate.
+你查出阳性，真正患病的概率是多少？ | 查出阳性，真正患病的概率是多少？ | You test positive. How likely are you sick?
+直觉会喊：百分之九十九！ | 直觉会喊：99%！ | Intuition shouts: 99%!
+sfx: whoosh@试试这道题@.32 ; tick@百分之零点一@.42 ; tick@百分之九十九。@.42 ; pencil_scratch@真正患病@.34 ; sub_drop@百分之九十九！@.42
+cue: rate@发病率 ; accuracy@检测准确率 ; ask@真正患病 ; intuition@直觉会喊
+
+# bayes_dots | 2 | paper | 一千人点阵：真相约 9%
+把一千个人摊开看：真正患病的，大约一个； | 摊开1000人：真正患病的，约1个 | Lay out 1,000 people: about 1 is sick,
+健康却被误报的，大约十个。 | 健康却被误报的，约10个 | and about 10 healthy ones get flagged.
+十一个阳性里，只有一个真病人，约百分之九。 | 11个阳性，只有1个真病人：约9% | Of 11 positives, 1 is real: about 9%.
+漏看了基准率，答案就差了十倍。 | 漏看基准率，答案就差了十倍 | Miss the base rate and you're off tenfold.
+sfx: whoosh@把一千个人@.34 ; pop@大约一个@.48 ; tick@大约十个@.46 ; chime@约百分之九@.34 ; pencil_scratch@基准率@.34
+cue: grid@把一千个人 ; true_pos@大约一个 ; false_pos@大约十个 ; collect@十一个阳性 ; answer@约百分之九 ; base_rate@基准率
+
+# sla_filter | 2 | paper | 实战二：慢查询工单与 SLA
+工作里也一样。一张慢查询工单，满屏都是指标。 | 一张慢查询工单，满屏都是指标 | Same at work: a slow-query ticket full of metrics.
+先锁定目标：P九九尾延迟，不看平均值； | 先锁定目标：P99尾延迟，不看平均值 | Lock the target: P99 latency, not the mean.
+再查服务合同的边界：计划维护，不计入。 | 再查SLA边界：计划维护窗口不计入 | Check the SLA: planned maintenance is excluded.
+噪音退场，关键条件自己浮出来。 | 噪音退场，关键条件自己浮出来 | Noise fades and the key facts surface.
+sfx: whoosh@一张慢查询@.32 ; pop@P九九@.46 ; pencil_scratch@计划维护@.34 ; whoosh@噪音退场@.30 ; chime@关键条件@.28
+cue: ticket@一张慢查询 ; p99@P九九 ; mean_out@不看平均值 ; window@计划维护 ; fade@噪音退场 ; key@关键条件
+# thunder_think | 3 | dark | 雷霆大思考：分支爆炸
+条件看清了，再说长任务。 | 条件看清了，再说长任务 | Givens are clear. Now the long-horizon task.
+每一步三种可能，n步就是三的n次方； | 每步3种可能，n步就是 3ⁿ 条分支 | Three options per step means 3ⁿ branches.
+推到第八步，六千五百六十一条分支， | 推到第8步：6561条分支 | By step eight, that is 6,561 of them.
+工作记忆当场溢出，想得飞快，产出为零。 | 工作记忆溢出：想得飞快，产出为零 | Memory overflows: racing thoughts, zero output.
+sfx: whoosh@条件看清了@.32 ; tick@每一步@.40 ; tick@三的n次方@.42 ; shatter@六千五百@.32 ; sub_drop@当场溢出@.52
+cue: task@长任务 ; branch@每一步三种 ; power@三的n次方 ; count@六千五百 ; overflow@当场溢出 ; zero@产出为零
+
+# agent_protocol | 3 | paper | Agent 四步法
+换成Agent的做法。第一，拆成三到五个里程碑，步步有产物； | ① 拆成3–5个里程碑，步步有产物 | Work like an agent. 1: milestones with artifacts.
+第二，结论写进外置状态卡，脑中只留当前一步； | ② 结论写进状态卡，脑中只留当前一步 | 2: externalize state; hold only this step.
+第三，单步闭环，一次只验证一个假设； | ③ 单步闭环：一次只验证一个假设 | 3: close the loop, one hypothesis at a time.
+第四，熔断器：能验证就立刻验证，禁止跨步空想。 | ④ 熔断器：能验证就验证，禁止跨步空想 | 4: circuit breaker. If testable, test it now.
+sfx: whoosh@换成@.36 ; pop@里程碑@.46 ; pop@外置状态卡@.46 ; pop@单步闭环@.46 ; tick@熔断器@.50 ; chime@立刻验证@.28
+cue: enter@换成 ; dag@里程碑 ; artifact@步步有产物 ; state@外置状态卡 ; loop@单步闭环 ; breaker@熔断器 ; verify@立刻验证
+
+# outage_thunder | 3 | dark | 实战三：结账延迟暴涨 10 倍
+大促前夜，新版本刚上线，结账接口延迟暴涨十倍。 | 大促前夜发版，结账延迟暴涨10倍 | Sale eve, new release: checkout latency up 10×.
+雷霆大思考的人，同时猜垃圾回收、域名解析、数据库锁， | 同时猜：GC？DNS？数据库锁？ | Thunder-Think guesses GC, DNS and locks at once,
+连改三处配置，越改越乱。 | 盲改三处配置，越改越乱 | edits three configs blind, and makes it worse.
+sfx: whoosh@大促前夜@.32 ; sub_drop@暴涨十倍@.52 ; tick@垃圾回收@.44 ; tick@域名解析@.44 ; tick@数据库锁@.44 ; shatter@越改越乱@.32
+cue: release@新版本 ; spike@暴涨十倍 ; gc@垃圾回收 ; dns@域名解析 ; lock@数据库锁 ; blind@连改三处 ; mess@越改越乱
+
+# outage_agent | 3 | paper | Agent 四步闭环排障
+Agent只走四步：对比日志，锁定时间窗和影响面； | ① 对比日志，锁定时间窗与影响面 | 1: diff the logs, fix the window and blast radius.
+二分隔离，瓶颈落在数据库； | ② 二分隔离：瓶颈落在数据库 | 2: bisect the layers. It is the database.
+最小复现，查执行计划，发现索引失效； | ③ 最小复现 + EXPLAIN：索引失效 | 3: minimal repro. EXPLAIN shows a dead index.
+灰度修复，延迟回落。每一步，都有证据。 | ④ 灰度修复，延迟回落，步步有证据 | 4: canary the fix. Latency falls, with proof.
+sfx: whoosh@Agent@.34 ; tick@锁定时间窗@.48 ; tick@瓶颈落在@.48 ; tick@索引失效@.48 ; whoosh@延迟回落@.26 ; chime@都有证据@.34
+cue: step1@对比日志 ; lock1@锁定时间窗 ; step2@二分隔离 ; lock2@瓶颈落在 ; step3@最小复现 ; lock3@索引失效 ; step4@灰度修复 ; recover@延迟回落 ; proof@都有证据
+
+# four_probes | 4 | paper | 四类轻量探针
+可推到一半，怎么知道自己错了？埋四个探针： | 推到一半，怎么知道错了？埋四个探针 | How do you spot errors mid-flight? Four probes:
+一查单位，二推极值， | ① 查量纲单位　② 推边界极值 | check units, push the extremes,
+三找反例，四换条路回代。 | ③ 找反例攻击　④ 换条路回代 | hunt counterexamples, verify by another route.
+心里冒出显然、大概，就是警报，停下来验。 | 冒出「显然」「大概」就是警报，停！ | Hear “obviously” or “probably”? Stop and check.
+sfx: whoosh@可推到一半@.32 ; pop@一查单位@.46 ; pop@二推极值@.46 ; pop@三找反例@.46 ; pop@四换条路@.46 ; sub_drop@就是警报@.44
+cue: midflight@可推到一半 ; unit@一查单位 ; extreme@二推极值 ; counter@三找反例 ; backsub@四换条路 ; obviously@显然 ; probably@大概 ; alarm@就是警报
+
+# nasa_mco | 4 | dark | 实战四：1.25 亿美元的单位错误
+一九九九年，NASA的火星气候轨道器，入轨时失联。 | 1999年，NASA火星气候轨道器失联 | 1999: NASA's Mars Climate Orbiter goes silent.
+地面软件输出磅力秒，导航却按牛顿秒读取， | 软件输出 lbf·s，导航却按 N·s 读取 | Software wrote lbf·s; navigation read N·s.
+相差四点四五倍，轨道越偏越低。 | 相差4.45倍，轨道越偏越低 | Off by 4.45×, the path sank too low.
+一次单位检查，本可以保住这一点二五亿美元。 | 一次单位检查，本可保住1.25亿美元 | One unit check could have saved $125 million.
+sfx: whoosh@一九九九年@.34 ; sub_drop@失联@.50 ; tick@磅力秒@.46 ; tick@牛顿秒@.46 ; whoosh@越偏越低@.32 ; chime@一次单位检查@.30
+cue: orbit@火星气候轨道器 ; lost@失联 ; lbfs@磅力秒 ; ns@牛顿秒 ; factor@四点四五倍 ; drift@越偏越低 ; probe@一次单位检查 ; cost@一点二五亿
+
+# price_backsub | 4 | paper | 实战五：先涨 20% 再降 20%
+先涨百分之二十，再降百分之二十，等于原价？ | 先涨20%，再降20%，等于原价？ | Up 20%, then down 20%. Back to the start?
+代入一百元：涨到一百二，再降，只剩九十六。 | 代入100元：100 → 120 → 96 | Plug in 100: it goes to 120, then 96.
+三秒回代，亏掉的百分之四当场现形。 | 三秒回代，亏掉的4%当场现形 | A three-second check exposes the 4% loss.
+sfx: pop@先涨@.44 ; pop@再降百分之二十@.44 ; tick@一百元@.44 ; tick@一百二@.44 ; tick@九十六@.48 ; sub_drop@百分之四@.40
+cue: up@先涨 ; down@再降百分之二十 ; v100@一百元 ; v120@一百二 ; v96@九十六 ; loss@百分之四
+
+# simpson | 4 | paper | A/B 测试与辛普森悖论
+再看改版测试：总转化率跌了，方案该砍吗？ | A/B测试：总转化率跌了，该砍吗？ | An A/B test: overall conversion fell. Kill it?
+先分组：老用户涨了，新用户也涨了。 | 先分组：老用户涨了，新用户也涨了 | Split it: returning users rose, new users too.
+变的是流量配比，这就是辛普森悖论。 | 变的是流量配比：辛普森悖论 | Only the traffic mix moved: Simpson's paradox.
+汇报之前，先拆开验。 | 汇报之前，先拆开验 | Split the data before you present it.
+sfx: whoosh@再看改版@.32 ; sub_drop@总转化率跌了@.42 ; pop@老用户涨了@.46 ; pop@新用户也涨了@.46 ; pencil_scratch@流量配比@.34 ; chime@先拆开验@.28
+cue: overall@总转化率跌了 ; split@先分组 ; returning@老用户涨了 ; newbie@新用户也涨了 ; mix@流量配比 ; name@辛普森悖论 ; report@汇报之前
+
+# three_gates | 5 | paper | 高效推导的三道闸门
+把它们连起来，就是三道闸门。 | 连起来，就是三道闸门 | Together they form three gates.
+第一道，锚定已知：先扫目标，再立账本。 | 闸门一 · 锚定已知：先扫目标，再立账本 | Gate 1, Anchor: scan the goal, build the ledger.
+第二道，原子推进：一次一步，落盘锁定。 | 闸门二 · 原子推进：一次一步，落盘锁定 | Gate 2, Advance: one step at a time, saved.
+第三道，实时探针：把错误，拦在当下。 | 闸门三 · 实时探针：把错误拦在当下 | Gate 3, Probe: stop errors on the spot.
+sfx: whoosh@把它们@.36 ; pop@锚定已知@.48 ; pop@原子推进@.48 ; pop@实时探针@.48 ; tick@拦在当下@.46
+cue: connect@把它们 ; gate1@锚定已知 ; gate2@原子推进 ; gate3@实时探针 ; stop@拦在当下
+
+# full_circle | 5 | paper | 乱线成轨
+开头那团乱线，现在有了轨道。 | 开头那团乱线，现在有了轨道 | That tangle from the start now runs on rails.
+看清，再出发；落地，再前进。 | 看清，再出发；落地，再前进 | See clearly, then go. Land it, then advance.
+真正快的推理，是每一步都不用重来。 | 真正快的推理，是每一步都不用重来 | Fast reasoning is never redoing a step.
+sfx: pencil_scratch@开头那团@.34 ; whoosh@有了轨道@.32 ; tick@看清@.42 ; tick@落地@.42 ; chime@每一步@.42
+cue: tangle@开头那团 ; rails@有了轨道 ; see@看清 ; land@落地 ; quote@真正快的 ; final@每一步
