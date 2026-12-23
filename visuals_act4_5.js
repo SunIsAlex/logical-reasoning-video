@@ -230,8 +230,8 @@ window.SCENES.nasa_mco = function (ctx, W, H, beat, t) {
       dark: true, fill: '#35171A', border: C.CRIMSON, borderWidth: 2.5, shadow: false, alpha: pFac,
     });
     V.drawWarnIcon(ctx, rx + 70, 500, 19, C.CRIMSON);
-    V.drawText(ctx, '1 lbf·s = 4.448 N·s  →  4.45× 推力偏差', rx + 104, 500, {
-      size: 22, weight: 800, font: F.MONO, color: '#FF9489',
+    V.drawText(ctx, '1 lbf·s = 4.448 N·s → 4.45× 偏差', rx + 102, 500, {
+      size: 20, weight: 800, font: F.MONO, color: '#FF9489', maxWidth: rw - 150,
     });
   }
 

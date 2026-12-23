@@ -435,8 +435,8 @@ window.SCENES.bayes_dots = function (ctx, W, H, beat, t) {
       fill: C.COBALT_TINT, border: C.COBALT, borderWidth: 2.5, shadow: false, alpha: pAns,
     });
     V.drawText(ctx, '真实患病概率 P(患病 | 阳性)', rx + 56, ay + 36, { size: 20, weight: 700, color: C.COBALT });
-    V.drawText(ctx, '1 / 11  ≈  9.0%', rx + 56, ay + 108, {
-      size: 62, weight: 900, font: F.MONO, color: C.COBALT,
+    V.drawText(ctx, '1 / 11 ≈ 9.0%', rx + rw / 2, ay + 110, {
+      size: 52, weight: 900, font: F.MONO, color: C.COBALT, align: 'center', maxWidth: rw - 104,
     });
   }
 
